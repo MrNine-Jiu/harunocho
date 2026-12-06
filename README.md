@@ -16,10 +16,12 @@
 
 下方街景与各节导览以 **1.5 倍速**静音循环。展开每节的「播放原片」可以按原速观看、暂停或拖动进度；主片带有音乐和风雨声。
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/harunocho-cover.jpg">
-  <img src="docs/media/autoplay/four-seasons.webp" alt="小镇从春晨组装、夏夜雨街、秋风参道到冬雪破晓" width="576">
-</picture>
+<p>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/harunocho-cover.jpg">
+    <img src="docs/media/autoplay/four-seasons.webp" alt="小镇从春晨组装、夏夜雨街、秋风参道到冬雪破晓" width="100%">
+  </picture>
+</p>
 
 <details>
 <summary>播放原片（有声主片 · 2 分 05 秒）</summary>
@@ -46,12 +48,14 @@ https://github.com/user-attachments/assets/62991de7-236e-428b-8287-8f01208172f1
 
 家庭画挂在客厅沙发后，矮茶桌和地毯围成一家人坐在一起的地方，旁边就是厨房。楼梯贴着左侧，登上二楼会先遇到上下铺，绕到床的另一边才能看见彩旗、书桌和台灯。从楼梯口往下望，一楼的沙发又回到视野里。
 
-![亲子客厅、左侧楼梯和儿童房](docs/media/house-0.jpg)
+<p><img src="docs/media/house-0.jpg" width="100%" alt="亲子客厅、左侧楼梯和儿童房"></p>
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/house-0.jpg">
-  <img src="docs/media/autoplay/house-0.webp" alt="阳台住宅的客厅、楼梯与儿童房" width="576">
-</picture>
+<p>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/house-0.jpg">
+    <img src="docs/media/autoplay/house-0.webp" alt="阳台住宅的客厅、楼梯与儿童房" width="100%">
+  </picture>
+</p>
 
 <details>
 <summary>播放原片（阳台住宅 · 39 秒）</summary>
@@ -64,12 +68,14 @@ https://github.com/user-attachments/assets/29fbbc4c-baa5-4ce3-9eb8-2f4bd7453362
 
 一楼把临窗的空间留给画架。桌上摊着画稿和一排颜料碗，凳子摆在伸手够得到画板的地方。楼梯沿后墙横着向上，通往安静的榻榻米卧房。寝席一旁的小几上叠着书，眼镜就搁在最上面。
 
-![画架与工作台、后墙楼梯和榻榻米寝席](docs/media/house-1.jpg)
+<p><img src="docs/media/house-1.jpg" width="100%" alt="画架与工作台、后墙楼梯和榻榻米寝席"></p>
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/house-1.jpg">
-  <img src="docs/media/autoplay/house-1.webp" alt="从一楼画架沿后墙楼梯走到榻榻米卧房" width="576">
-</picture>
+<p>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/house-1.jpg">
+    <img src="docs/media/autoplay/house-1.webp" alt="从一楼画架沿后墙楼梯走到榻榻米卧房" width="100%">
+  </picture>
+</p>
 
 <details>
 <summary>播放原片（蓝灰住宅 · 39 秒）</summary>
@@ -82,12 +88,14 @@ https://github.com/user-attachments/assets/ba494ea3-e2fc-4249-b9df-443274c26f29
 
 一楼的中心是一张盖着格纹被的暖桌。坐垫围在低桌边，壁龛里，一幅挂画和一瓶花把房间衬得很安静。沿右侧楼梯上去，先见琴凳，再见钢琴和摊开的乐谱；卧间就在隔断另一面。
 
-![茶间的暖桌、壁龛与二楼钢琴](docs/media/house-2.jpg)
+<p><img src="docs/media/house-2.jpg" width="100%" alt="茶间的暖桌、壁龛与二楼钢琴"></p>
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/house-2.jpg">
-  <img src="docs/media/autoplay/house-2.webp" alt="从茶间与暖桌沿楼梯走到二楼琴房" width="576">
-</picture>
+<p>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/house-2.jpg">
+    <img src="docs/media/autoplay/house-2.webp" alt="从茶间与暖桌沿楼梯走到二楼琴房" width="100%">
+  </picture>
+</p>
 
 <details>
 <summary>播放原片（坡顶住宅 · 39 秒）</summary>
@@ -100,18 +108,20 @@ https://github.com/user-attachments/assets/7680746f-5410-4ec0-ac99-08f201b7e407
 
 车棚有自己的车道，住宅的入户小径从旁边经过。六排半透明弧板搭在金属横梁上，从街道一侧能看见浅色轻型厢车的车灯、轮毂和挡风玻璃，透过车窗还能辨认座椅与方向盘。
 
-![从街道斜望弧顶车棚和停在棚下的轻型厢车](docs/media/carport.jpg)
+<p><img src="docs/media/carport.jpg" width="100%" alt="从街道斜望弧顶车棚和停在棚下的轻型厢车"></p>
 
 ### 春樱便利店 · 夜里的街角
 
 自动门边停着自行车，旁边是贩卖机。进门一侧是收银台、咖啡机和关东煮；穿过中岛，饭团、便当、饮料和各自的价签排在不同高度。冷柜沿后墙排开。从街上看进去，成排灯管把货架照得通透；站在货架之间，也能隔着橱窗看雨。
 
-![收银区、卖场中岛与后墙冷柜](docs/media/store.jpg)
+<p><img src="docs/media/store.jpg" width="100%" alt="收银区、卖场中岛与后墙冷柜"></p>
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/store.jpg">
-  <img src="docs/media/autoplay/store.webp" alt="沿收银台、便当货架和冷柜穿行便利店" width="576">
-</picture>
+<p>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/store.jpg">
+    <img src="docs/media/autoplay/store.webp" alt="沿收银台、便当货架和冷柜穿行便利店" width="100%">
+  </picture>
+</p>
 
 <details>
 <summary>播放原片（春樱便利店 · 25 秒）</summary>
@@ -124,12 +134,14 @@ https://github.com/user-attachments/assets/c6fe483e-1471-4dec-b6a3-f3ba659b8108
 
 穿过鸟居，沿石阶登上木平台。正殿的格门后，神镜立在供台中央，两侧有供盘、白瓷花瓶和供枝，金地松屏排在更深处。柜台两旁的灯从侧面照亮瓶肩与镜缘。转身是透光的纸窗，抬头能看到一格一格的天井。
 
-![纸窗木格、神镜、供台与金地松屏](docs/media/shrine.jpg)
+<p><img src="docs/media/shrine.jpg" width="100%" alt="纸窗木格、神镜、供台与金地松屏"></p>
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/shrine.jpg">
-  <img src="docs/media/autoplay/shrine.webp" alt="沿木格纸窗进入正殿，转向神镜、白瓷花瓶与供台" width="576">
-</picture>
+<p>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/shrine.jpg">
+    <img src="docs/media/autoplay/shrine.webp" alt="沿木格纸窗进入正殿，转向神镜、白瓷花瓶与供台" width="100%">
+  </picture>
+</p>
 
 <details>
 <summary>播放原片（神社正殿 · 25 秒）</summary>
@@ -144,12 +156,14 @@ https://github.com/user-attachments/assets/6ec62710-a5b9-420d-8a40-fc4105e06621
 
 季节、天气与时钟可以各自保持自动，也可以在右上角单独固定。把时间定在下午两点，适合比较同一棵树在四季里的颜色；固定春季和晴天，则能看清从日出到亮灯时，屋顶、橱窗与街面怎样接住不同方向的光。自然流转时，约 **75 秒换一季，210 秒走完一天**。
 
-![同一条街的八个时刻：上排比较晨午暮夜，下排比较同一时刻的四季](docs/media/almanac.jpg)
+<p><img src="docs/media/almanac.jpg" width="100%" alt="同一条街的八个时刻：上排比较晨午暮夜，下排比较同一时刻的四季"></p>
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/almanac.jpg">
-  <img src="docs/media/autoplay/almanac.webp" alt="同一机位观察春夏秋冬、昼夜与天气的连续变化" width="576">
-</picture>
+<p>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/almanac.jpg">
+    <img src="docs/media/autoplay/almanac.webp" alt="同一机位观察春夏秋冬、昼夜与天气的连续变化" width="100%">
+  </picture>
+</p>
 
 <details>
 <summary>播放原片（四季气象 · 36 秒）</summary>
@@ -166,7 +180,7 @@ https://github.com/user-attachments/assets/47594628-a930-4ed3-ac8a-b34edfad9d17
 | 冬 · 降雪 | 神社屋瓦、车棚与公园草地 | 空中的雪与表面的积雪分开变化。雪越积越厚；停雪后，屋顶和地面的白色逐渐消退。 |
 | 昼夜 | 橱窗、路灯与社殿 | 清晨屋面先受光，午后阴影转向。入夜后，便利店的灯管、路灯和供台边的灯成为街上的光源。 |
 
-![夏季暴雨时，积水从路缘流下，在石壁前形成水帘](docs/media/summer-runoff.gif)
+<p><img src="docs/media/summer-runoff.gif" width="100%" alt="夏季暴雨时，积水从路缘流下，在石壁前形成水帘"></p>
 
 四季都可能遇到晴、阴、风、雨和雾。**暴雨属于夏季，大风落叶属于秋季，降雪属于冬季**。春季的特色是樱花和落瓣，天气使用常规选项。
 
@@ -176,10 +190,12 @@ https://github.com/user-attachments/assets/47594628-a930-4ed3-ac8a-b34edfad9d17
 
 街上有 **26 个可以单独点选的物件**。把指针停在物件上，白色轮廓和轻微抬升会标出能动的部分。拉近到窗边，打开一扇窗，再转过街角回来，它仍然保持你留下的状态。
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/autoplay/interactions-still.jpg">
-  <img src="docs/media/autoplay/interactions.webp" alt="三户住宅、便利店、神社与樱花公园中二十六处物件的交互" width="576">
-</picture>
+<p>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/autoplay/interactions-still.jpg">
+    <img src="docs/media/autoplay/interactions.webp" alt="三户住宅、便利店、神社与樱花公园中二十六处物件的交互" width="100%">
+  </picture>
+</p>
 
 <details>
 <summary>播放原片（交互图鉴 · 1 分 23 秒）</summary>
@@ -195,7 +211,7 @@ https://github.com/user-attachments/assets/9576fc9d-8ea5-4da6-9c1f-28d7670fdc09
 | 樱花公园 | 三棵樱花树分别响应点击。站在长椅边或换到树冠另一面，都能看到花瓣从刚点的那棵树上飘下来。 |
 | 五栋建筑 | 从全镇进入室内，以人的眼高穿过真实动线。家具、墙壁和楼板开口有碰撞边界，楼梯连续连接上下两层。 |
 
-![玩家沿住宅楼梯上楼并进入二层空间](docs/media/indoor-walk.gif)
+<p><img src="docs/media/indoor-walk.gif" width="100%" alt="玩家沿住宅楼梯上楼并进入二层空间"></p>
 
 | 操作场合 | 桌面 | 触屏或替代入口 |
 | --- | --- | --- |
@@ -217,14 +233,31 @@ npm ci
 npm run dev
 ```
 
-打开终端给出的地址即可。以下查询串可直接附在该地址后，便于复现不同工况。
+打开终端显示的本地地址。要从特定场景开始，把对应的查询串复制到地址末尾。
 
-| 想看的场景 | 查询串 |
-| --- | --- |
-| 夏夜暴雨 | `?season=summer&weather=downpour&time=night` |
-| 白天的冬雪 | `?season=winter&weather=snow&time=day` |
-| 秋风落叶 | `?season=autumn&weather=gale&time=day` |
-| 雨夜便利店门口 | `?time=night&weather=rain&view=shop-door` |
+**夏夜暴雨**
+
+```text
+?season=summer&weather=downpour&time=night
+```
+
+**白天的冬雪**
+
+```text
+?season=winter&weather=snow&time=day
+```
+
+**秋风落叶**
+
+```text
+?season=autumn&weather=gale&time=day
+```
+
+**雨夜便利店门口**
+
+```text
+?time=night&weather=rain&view=shop-door
+```
 
 <a id="architecture"></a>
 
