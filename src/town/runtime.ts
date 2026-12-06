@@ -60,6 +60,7 @@ export function mountTown(stage: HTMLElement, query: URLSearchParams, onLost: ()
   const heights=roofHeights(roofs);
   const coat=winterSurfaces([...site.layers.map(layer=>layer.node),...roofs],heights);
   const climate = atmosphere(scene,true,arch,heights,site.crowns.map(c=>c.mesh.getWorldPosition(new T.Vector3())),finish.refraction);
+  let filmRoom:Building|undefined, filmFloor=1;
   let elapsed=0;
   const settings=initialSettings(query);
   if(settings.season!=="auto")climate.setSeason(settings.season,0);
@@ -257,7 +258,8 @@ export function mountTown(stage: HTMLElement, query: URLSearchParams, onLost: ()
       if(target) look(target);
       initialView=null;
     }
-    climate.update(dt,elapsed,trees,assembly/end,Boolean(inspecting));
+    const inside=inspecting ?? filmRoom;
+    climate.update(dt,elapsed,trees,assembly/end,Boolean(inside));
     const state=climate.status();
     coat.value=assembly>=end ? state.cover : 0;
     if(lastSeason!==state.season || lastBlend!==state.blend){
@@ -271,7 +273,7 @@ export function mountTown(stage: HTMLElement, query: URLSearchParams, onLost: ()
         stage.dataset.floor=String(floor);notify.interior({building:inspecting.id,floor});publishCamera();
       }
     }
-    arch.update(dt,elapsed,climate.night,climate.wet,inspecting?.id,Number(stage.dataset.floor??1));
+    arch.update(dt,elapsed,climate.night,climate.wet,inside?.id,filmRoom?filmFloor:Number(stage.dataset.floor??1));
     site.lamp.emissiveIntensity=.17+climate.night*1.5;
     site.gray.roughness=.91-climate.wet*.55;
     for(const crown of site.crowns) {
@@ -311,7 +313,7 @@ export function mountTown(stage: HTMLElement, query: URLSearchParams, onLost: ()
       stage.dataset.hovered=target?.id??"";nextPick=elapsed+.065;hoverDirty=false;
     }
     const activeCamera=filmCamera ?? (inspecting?room.camera:camera);
-    finish.render(scene,activeCamera,climate.night,hover.paint(dt,reduced),assembly>=end && state.flood>.055, Boolean(inspecting));
+    finish.render(scene,activeCamera,climate.night,hover.paint(dt,reduced),assembly>=end && state.flood>.055, Boolean(inside));
     if(elapsed>=sample) {
       publishCamera();
       stage.dataset.weather=state.weather;stage.dataset.hours=state.hours.toFixed(3);
@@ -334,7 +336,14 @@ export function mountTown(stage: HTMLElement, query: URLSearchParams, onLost: ()
   },options);
   canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();running=false;room.leave();cancelAnimationFrame(frame);onLost();},options);
   if(!filmCamera) frame=requestAnimationFrame(draw);
-  return {renderFilmFrame:filmCamera ? draw : undefined,inspect,home,releasePointer:room.release,touchMove:room.pad,configure(next:Settings){
+  const film=filmCamera ? {
+    draw, buildings:arch.buildings, spots, isOpen:arch.isOpen,
+    room(building:Building|undefined,floor:number){filmRoom=building;filmFloor=floor;},
+    hover(id?:string){hover.aim(targets.find(target=>target.id===id));},
+    use(id:string){const spot=spots.find(target=>target.id===id);if(!spot)throw Error("Unknown film target: "+id);spot.use();},
+    finishAssembly(){assembly=end;assemble();}
+  } : undefined;
+  return {film,inspect,home,releasePointer:room.release,touchMove:room.pad,configure(next:Settings){
     if(next.season!==settings.season)climate.setSeason(next.season,elapsed);
     if(next.weather!==settings.weather)climate.setWeather(next.weather,elapsed);
     if(next.hour!==settings.hour)climate.setTime(next.hour);

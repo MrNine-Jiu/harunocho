@@ -40,7 +40,7 @@ export function furnitureBounds(parent:T.Object3D,feet:number,heightScale=1):Rec
 export function walkFloor(space:WalkSpace,feet:number){
   return space.stair && feet>=space.base+storeyRise*.5?2:1;
 }
-function support(space:WalkSpace,x:number,z:number,feet:number){
+export function supportedHeight(space:WalkSpace,x:number,z:number,feet:number){
   const b=space.bounds;
   if(x<b.left+radius||x>b.right-radius||z<b.front+radius||z>b.back-radius)return;
   const floor=walkFloor(space,feet);
@@ -68,9 +68,9 @@ export function moveInside(space:WalkSpace,position:T.Vector3,dx:number,dz:numbe
   const steps=Math.ceil(Math.hypot(dx,dz)/.075);
   for(let i=0;i<steps;i++){
     const x=position.x+dx/steps,z=position.z+dz/steps;
-    const nextX=support(space,x,position.z,position.y-eyeHeight);
+    const nextX=supportedHeight(space,x,position.z,position.y-eyeHeight);
     if(nextX!==undefined){position.x=x;position.y=nextX+eyeHeight;}
-    const nextZ=support(space,position.x,z,position.y-eyeHeight);
+    const nextZ=supportedHeight(space,position.x,z,position.y-eyeHeight);
     if(nextZ!==undefined){position.z=z;position.y=nextZ+eyeHeight;}
   }
 }
