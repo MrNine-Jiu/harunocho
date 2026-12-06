@@ -1,6 +1,7 @@
 <p align="center"><img src="docs/media/harunocho-cover.jpg" width="100%" alt="春野町四时街景。樱花、木造社殿、现代住宅和便利店围着一条小街。"></p>
 <h1 align="center">春野町 · 四时街景</h1>
 <p align="center"><strong>一座可以从屋顶看到茶杯、从春晨逛到雪夜的日式微缩小镇</strong><br><em>Harunochō · Four Seasons</em></p>
+<p align="center"><strong><a href="https://mrnine-jiu.github.io/harunocho/">浏览器试玩</a></strong> · <a href="https://mrnine-jiu.github.io/harunocho/?time=night&amp;weather=rain&amp;view=shop-door">直达雨夜便利店</a></p>
 <p align="center">
   <img src="docs/media/engine.svg" alt="Three.js r187"> <img src="docs/media/language.svg" alt="TypeScript 5.9"> <img src="docs/media/graphics.svg" alt="WebGL 2"> <img src="docs/media/scene.svg" alt="5 座建筑、8 处室内楼层空间"> <img src="docs/media/test.svg" alt="Playwright 测试">
 </p>
