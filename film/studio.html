@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>春野町摄影机</title>
+<style>*{margin:0}#set,canvas{width:100vw;height:100vh;display:block;overflow:hidden}</style><div id="set"></div>
+<script type="module">
+  import {createFilm} from "./camera.ts";
+  window.shoot=await createFilm(document.querySelector("#set"));
+</script></html>
