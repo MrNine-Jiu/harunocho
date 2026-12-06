@@ -14,7 +14,19 @@
 
 ## 一条街的四季
 
+下方街景与各节导览以 **1.5 倍速**静音循环。展开每节的「播放原片」可以按原速观看、暂停或拖动进度；主片带有音乐和风雨声。
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/harunocho-cover.jpg">
+  <img src="docs/media/autoplay/four-seasons.webp" alt="小镇从春晨组装、夏夜雨街、秋风参道到冬雪破晓" width="576">
+</picture>
+
+<details>
+<summary>播放原片（有声主片 · 2 分 05 秒）</summary>
+
 https://github.com/user-attachments/assets/62991de7-236e-428b-8287-8f01208172f1
+
+</details>
 
 **春天，一条街从晨光里醒来。** 公园里最先显出颜色的是樱花。树下有一张朝向小径的长椅，走近树冠，花瓣会掠过椅背落下来。街对面，阳台住宅的大窗后是一间放着矮茶桌的客厅；再往里看，墙上的画挂得有高有低。
 
@@ -24,15 +36,11 @@ https://github.com/user-attachments/assets/62991de7-236e-428b-8287-8f01208172f1
 
 **冬天，室内外的距离变得格外分明。** 坡顶住宅的屋瓦渐白，楼上的谱架还立在琴键前。沿参道望去，雪落在鸟居后面的屋檐，格门里两盏灯仍照着供台。雪停后，屋面和草地要过一会儿才褪去白色，街道慢慢回到下一轮春晨。
 
-![从春日花树到冬夜屋檐的春野町全景](docs/media/four-seasons.gif)
-
 <a id="atlas"></a>
 
 ## 逛小镇
 
 沿街走，三户住宅各有一套生活空间；走进便利店和神社，又是两种不同的尺度。点建筑屋顶或从场景设置选中建筑，就能从沙盘进入第一人称。三户人家的上下层都由可行走的楼梯相连。
-
-![客厅、楼梯、琴房、便利店与神社内景](docs/media/rooms.gif)
 
 ### 阳台住宅 · 有孩子的一家
 
@@ -40,7 +48,17 @@ https://github.com/user-attachments/assets/62991de7-236e-428b-8287-8f01208172f1
 
 ![亲子客厅、左侧楼梯和儿童房](docs/media/house-0.jpg)
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/house-0.jpg">
+  <img src="docs/media/autoplay/house-0.webp" alt="阳台住宅的客厅、楼梯与儿童房" width="576">
+</picture>
+
+<details>
+<summary>播放原片（阳台住宅 · 39 秒）</summary>
+
 https://github.com/user-attachments/assets/29fbbc4c-baa5-4ce3-9eb8-2f4bd7453362
+
+</details>
 
 ### 蓝灰住宅 · 楼下画画，楼上休息
 
@@ -48,7 +66,17 @@ https://github.com/user-attachments/assets/29fbbc4c-baa5-4ce3-9eb8-2f4bd7453362
 
 ![画架与工作台、后墙楼梯和榻榻米寝席](docs/media/house-1.jpg)
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/house-1.jpg">
+  <img src="docs/media/autoplay/house-1.webp" alt="从一楼画架沿后墙楼梯走到榻榻米卧房" width="576">
+</picture>
+
+<details>
+<summary>播放原片（蓝灰住宅 · 39 秒）</summary>
+
 https://github.com/user-attachments/assets/ba494ea3-e2fc-4249-b9df-443274c26f29
+
+</details>
 
 ### 坡顶住宅 · 茶与钢琴
 
@@ -56,7 +84,17 @@ https://github.com/user-attachments/assets/ba494ea3-e2fc-4249-b9df-443274c26f29
 
 ![茶间的暖桌、壁龛与二楼钢琴](docs/media/house-2.jpg)
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/house-2.jpg">
+  <img src="docs/media/autoplay/house-2.webp" alt="从茶间与暖桌沿楼梯走到二楼琴房" width="576">
+</picture>
+
+<details>
+<summary>播放原片（坡顶住宅 · 39 秒）</summary>
+
 https://github.com/user-attachments/assets/7680746f-5410-4ec0-ac99-08f201b7e407
+
+</details>
 
 ### 住宅街的车棚
 
@@ -70,7 +108,17 @@ https://github.com/user-attachments/assets/7680746f-5410-4ec0-ac99-08f201b7e407
 
 ![收银区、卖场中岛与后墙冷柜](docs/media/store.jpg)
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/store.jpg">
+  <img src="docs/media/autoplay/store.webp" alt="沿收银台、便当货架和冷柜穿行便利店" width="576">
+</picture>
+
+<details>
+<summary>播放原片（春樱便利店 · 25 秒）</summary>
+
 https://github.com/user-attachments/assets/c6fe483e-1471-4dec-b6a3-f3ba659b8108
+
+</details>
 
 ### 神社正殿 · 参道尽头
 
@@ -78,7 +126,17 @@ https://github.com/user-attachments/assets/c6fe483e-1471-4dec-b6a3-f3ba659b8108
 
 ![纸窗木格、神镜、供台与金地松屏](docs/media/shrine.jpg)
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/shrine.jpg">
+  <img src="docs/media/autoplay/shrine.webp" alt="沿木格纸窗进入正殿，转向神镜、白瓷花瓶与供台" width="576">
+</picture>
+
+<details>
+<summary>播放原片（神社正殿 · 25 秒）</summary>
+
 https://github.com/user-attachments/assets/6ec62710-a5b9-420d-8a40-fc4105e06621
+
+</details>
 
 <a id="weather"></a>
 
@@ -88,7 +146,17 @@ https://github.com/user-attachments/assets/6ec62710-a5b9-420d-8a40-fc4105e06621
 
 ![同一条街的八个时刻：上排比较晨午暮夜，下排比较同一时刻的四季](docs/media/almanac.jpg)
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/almanac.jpg">
+  <img src="docs/media/autoplay/almanac.webp" alt="同一机位观察春夏秋冬、昼夜与天气的连续变化" width="576">
+</picture>
+
+<details>
+<summary>播放原片（四季气象 · 36 秒）</summary>
+
 https://github.com/user-attachments/assets/47594628-a930-4ed3-ac8a-b34edfad9d17
+
+</details>
 
 | 时节 | 去哪里看 | 在小镇里会遇见什么 |
 | --- | --- | --- |
@@ -106,11 +174,19 @@ https://github.com/user-attachments/assets/47594628-a930-4ed3-ac8a-b34edfad9d17
 
 ## 交互图鉴
 
-![玄关门、窗扇和树冠对悬停与点击的响应](docs/media/interactions.gif)
-
 街上有 **26 个可以单独点选的物件**。把指针停在物件上，白色轮廓和轻微抬升会标出能动的部分。拉近到窗边，打开一扇窗，再转过街角回来，它仍然保持你留下的状态。
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/autoplay/interactions-still.jpg">
+  <img src="docs/media/autoplay/interactions.webp" alt="三户住宅、便利店、神社与樱花公园中二十六处物件的交互" width="576">
+</picture>
+
+<details>
+<summary>播放原片（交互图鉴 · 1 分 23 秒）</summary>
+
 https://github.com/user-attachments/assets/9576fc9d-8ea5-4da6-9c1f-28d7670fdc09
+
+</details>
 
 | 在哪里 | 可以做什么 |
 | --- | --- |

@@ -48,6 +48,6 @@ python film/encode.py town
 
 例如，先执行 `npm run film -- house-1`，再执行 `python film/encode.py house-1`，即会更新蓝灰住宅短片。默认 JPEG 帧保存在 `film/frames/<片名>/`，已排除在 Git 之外。可用 `WIDTH`、`HEIGHT`、`FPS` 和 `FRAMES_DIR` 调整录制；若改变帧率或目录，编码时保持同样的环境变量，或传入 `--fps`、`--frames`。设置 `CHROME_CHANNEL=chrome` 可选用已安装的 Chrome，`FFMPEG` 可指定 FFmpeg 可执行文件。
 
-站点播放器使用 GitHub 原生视频附件，每个附件地址在 README 中独占一个段落。更新影片时，需用对应的新附件替换旧地址。所有 MP4 编码完成后，执行 `python film/previews.py` 即可重新剪出 README 中的主片、室内和交互三支循环预览。
+八支 MP4 编码完成后，执行 `python film/previews.py --autoplay`，可生成 README 使用的八支完整静音 WebP，以及交互图鉴的静态封面。循环版按 1.5 倍速、576 × 324、每秒 12 帧输出，保留各片段从头到尾的顺序。网页按系统的减少动态效果偏好选择静态配图。原速播放器在各节的折叠栏里，地址为独占一段的 GitHub 视频附件。只有更换原片时才需要更新附件地址。`python film/previews.py` 仍可生成早期的三支 GIF 精选。
 
 [镜头插值](lens.ts) · [逐帧导出](render.mjs) · [配乐与环境声](score.py) · [编码与章节](encode.py)
