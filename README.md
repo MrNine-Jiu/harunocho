@@ -180,7 +180,12 @@ https://github.com/user-attachments/assets/47594628-a930-4ed3-ac8a-b34edfad9d17
 | 冬 · 降雪 | 神社屋瓦、车棚与公园草地 | 空中的雪与表面的积雪分开变化。雪越积越厚；停雪后，屋顶和地面的白色逐渐消退。 |
 | 昼夜 | 橱窗、路灯与社殿 | 清晨屋面先受光，午后阴影转向。入夜后，便利店的灯管、路灯和供台边的灯成为街上的光源。 |
 
-<p><img src="docs/media/summer-runoff.gif" width="100%" alt="夏季暴雨时，积水从路缘流下，在石壁前形成水帘"></p>
+<p>
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="docs/media/summer-runoff.gif">
+    <img src="docs/media/autoplay/summer-runoff-still.jpg" width="100%" alt="夏季暴雨时，积水从路缘流下，在石壁前形成水帘">
+  </picture>
+</p>
 
 四季都可能遇到晴、阴、风、雨和雾。**暴雨属于夏季，大风落叶属于秋季，降雪属于冬季**。春季的特色是樱花和落瓣，天气使用常规选项。
 
@@ -211,7 +216,12 @@ https://github.com/user-attachments/assets/9576fc9d-8ea5-4da6-9c1f-28d7670fdc09
 | 樱花公园 | 三棵樱花树分别响应点击。站在长椅边或换到树冠另一面，都能看到花瓣从刚点的那棵树上飘下来。 |
 | 五栋建筑 | 从全镇进入室内，以人的眼高穿过真实动线。家具、墙壁和楼板开口有碰撞边界，楼梯连续连接上下两层。 |
 
-<p><img src="docs/media/indoor-walk.gif" width="100%" alt="玩家沿住宅楼梯上楼并进入二层空间"></p>
+<p>
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="docs/media/indoor-walk.gif">
+    <img src="docs/media/autoplay/indoor-walk-still.jpg" width="100%" alt="玩家沿住宅楼梯上楼并进入二层空间">
+  </picture>
+</p>
 
 | 操作场合 | 桌面 | 触屏或替代入口 |
 | --- | --- | --- |
