@@ -22,7 +22,7 @@ const interiors:Record<string,{ground:Visit[];upper?:Visit[]}> = {
 };
 export const duration=(id:string)=>interiors[id]?.upper?39:25;
 
-function indoorSequence(b:Building){
+export function indoorSequence(b:Building){
   const {ground,upper}=interiors[b.id], c=b.center, space=b.walk;
   const planners=[floorPlanner(space,space.base)];
   if(upper)planners.push(floorPlanner(space,space.base+storeyRise));

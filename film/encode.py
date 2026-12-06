@@ -6,10 +6,12 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-LENGTH = {"town":80, "almanac":36, "interactions":83.2, "store":25, "shrine":25,
+LENGTH = {"town":125, "almanac":36, "interactions":83.2, "store":25, "shrine":25,
           "house-0":39, "house-1":39, "house-2":39}
-CHAPTERS = [(0,"春晨 · 组装"),(14,"春风 · 绕樱"),(24,"夏夜 · 橱窗"),
-            (35,"暴雨 · 路缘"),(41,"秋风 · 街口"),(56,"冬雪 · 参道"),(68,"破晓 · 回望")]
+CHAPTERS = [(0,"春晨 · 组装"),(14,"春风 · 绕樱"),(24,"阳台住宅 · 亲子客厅"),
+            (37,"夏夜 · 橱窗"),(48,"暴雨 · 路缘"),(54,"雨后 · 车棚"),
+            (63,"蓝灰住宅 · 画室"),(74,"秋风 · 街口"),(89,"坡顶住宅 · 琴房"),
+            (101,"冬雪 · 参道"),(113,"破晓 · 回望")]
 
 
 def encode(name, fps, frames, out):
