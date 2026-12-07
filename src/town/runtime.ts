@@ -252,15 +252,19 @@ export function mountTown(stage: HTMLElement, query: URLSearchParams, onLost: ()
     } else if(!inspecting && e.key==="Enter") activate(targets[selected]); else return;
     e.preventDefault();
   },options);
+  let lastWidth=0,lastHeight=0,lastRatio=0;
   const size=()=>{
+    const w=Math.max(1,stage.clientWidth), h=Math.max(1,stage.clientHeight);
+    const ratio=Math.min(devicePixelRatio,1.5);
+    if (w===lastWidth && h===lastHeight && ratio===lastRatio) return;
+    lastWidth=w;lastHeight=h;lastRatio=ratio;
     if(preview)clearHover();
     press=null;
-    const w=Math.max(1,stage.clientWidth), h=Math.max(1,stage.clientHeight);
     const aspect=w/h, half=Math.max(27.4,38.35/aspect);
     camera.left=-half*aspect; camera.right=half*aspect; camera.top=half; camera.bottom=-half;
     camera.updateProjectionMatrix();
     room.camera.aspect=aspect;room.camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.5)); renderer.setSize(w,h,false); finish.resize();
+    renderer.setDrawingBufferSize(w,h,ratio); finish.resize();
   };
   let frame=0, previous=0, sample=0, running=true,lastBlend=-1,lastSeason="",nextPick=0,lastStatus="";
   let initialView = query.get("view");

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { LandscapePrompt, WalkStick } from "./MobileControls";
+import { MobileDisplayControls, WalkStick } from "./MobileControls";
 import type {RoomPointer} from "./town/interiors";
 import type { mountTown } from "./town/runtime";
 import { allowedWeather, buildings, clockLabel, initialSettings, seasonNames, seasonWeather, seasons, weatherNames, type Interior, type Season, type Settings, type Weather } from "./town/settings";
@@ -61,14 +61,16 @@ export default function TownPage({ search }: { search: string }) {
     else if(view){event.stopPropagation();returnToTown();}
   }}>
     <div ref={stage} className="town-stage" />
-    <LandscapePrompt show={!error && !view && !panel}/>
     {!error && !panel && ready && (preview || !view) &&
       <small className={preview?"town-touch-guide selected":"town-touch-guide"} role="status">
         {preview ? preview+" · 再点一次操作" : "轻点物件预览 · 再点一次操作"}
       </small>}
     {!error && <aside className="town-controls">
-      <button ref={trigger} type="button" className="town-settings-trigger" aria-controls="town-settings" aria-expanded={panel}
-        onClick={()=>{town.current?.releasePointer();setPanel(!panel);}}><span aria-hidden="true" className="town-seal">{seasonNames[sky.season]}</span>场景设置</button>
+      <div className="town-control-actions">
+        <MobileDisplayControls showPrompt={!view} panelOpen={panel}/>
+        <button ref={trigger} type="button" className="town-settings-trigger" aria-controls="town-settings" aria-expanded={panel}
+          onClick={()=>{town.current?.releasePointer();setPanel(!panel);}}><span aria-hidden="true" className="town-seal">{seasonNames[sky.season]}</span>场景设置</button>
+      </div>
       {panel && <section className="town-settings" id="town-settings" aria-label="场景设置">
         <div className="town-settings-head"><h2>四时街景</h2><span>{weatherNames[sky.weather]} · {clockLabel(sky.hour)}</span></div>
         <label>季节<select value={settings.season} onChange={e=>change({season:e.target.value as Settings["season"]})}>

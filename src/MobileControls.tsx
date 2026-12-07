@@ -1,32 +1,66 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 
-export function LandscapePrompt({show}:{show:boolean}) {
+export function MobileDisplayControls({showPrompt, panelOpen}:{showPrompt:boolean;panelOpen:boolean}) {
   const [dismissed, setDismissed] = useState(false);
   const [manual, setManual] = useState(false);
+  const [hint, setHint] = useState("");
+  const [fullscreen, setFullscreen] = useState(Boolean(document.fullscreenElement));
+  const busy = useRef(false);
+  const inWeChat = /MicroMessenger/i.test(navigator.userAgent);
+  const canFullscreen = !inWeChat && document.fullscreenEnabled && typeof document.documentElement.requestFullscreen === "function";
   const orientation = screen.orientation as (ScreenOrientation & {lock?(mode:"landscape"):Promise<void>}) | undefined;
-  const canLock = Boolean(document.fullscreenEnabled && orientation?.lock);
 
-  async function landscape() {
-    let entered = false;
+  useEffect(()=>{
+    const sync = ()=>{setFullscreen(Boolean(document.fullscreenElement));setHint("");};
+    document.addEventListener("fullscreenchange",sync);
+    return ()=>document.removeEventListener("fullscreenchange",sync);
+  },[]);
+
+  async function changeDisplay(rotate:boolean) {
+    if (busy.current) return;
+    if (!canFullscreen) {
+      setHint(inWeChat ? "要全屏，请点微信右上角「···」，选择「在浏览器打开」。" : "当前浏览器未开放网页全屏，可在支持全屏的浏览器中打开。");
+      return;
+    }
+    busy.current = true;
+    setHint("");
     try {
-      if (!document.fullscreenElement) {
-        await document.documentElement.requestFullscreen();
-        entered = true;
+      if (document.fullscreenElement && !rotate) {
+        await document.exitFullscreen();
+        return;
       }
-      await orientation!.lock!("landscape");
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen({navigationUI:"hide"});
+      }
+      if (rotate && matchMedia("(orientation: portrait)").matches) {
+        try { await orientation?.lock?.("landscape"); }
+        catch { /* A denied orientation lock still leaves a usable fullscreen scene. */ }
+        setManual(true);
+      }
     } catch {
       setManual(true);
-      if (entered && document.fullscreenElement) await document.exitFullscreen().catch(()=>{});
+      setHint(document.fullscreenElement ? "请使用系统返回键退出全屏。" : "浏览器未允许全屏，你仍可横过手机游玩。");
+    } finally {
+      busy.current = false;
     }
   }
 
-  if (!show || dismissed) return null;
-  return <aside className="town-orientation" aria-label="屏幕方向">
-    {canLock && !manual
-      ? <button type="button" onClick={landscape}>横屏游玩</button>
-      : <span role="status">请将手机横过来游玩</span>}
-    <button type="button" onClick={()=>setDismissed(true)}>继续竖屏</button>
-  </aside>;
+  if (panelOpen) return null;
+  return <>
+    <button type="button" className={"town-settings-trigger town-fullscreen"+(fullscreen?" active":"")}
+      onClick={()=>void changeDisplay(false)}>
+      {fullscreen ? "退出全屏" : canFullscreen ? "全屏" : "全屏说明"}
+    </button>
+    {showPrompt && !dismissed && !hint && <aside className="town-orientation" aria-label="屏幕方向">
+      {canFullscreen && orientation?.lock && !manual && !fullscreen
+        ? <button type="button" onClick={()=>void changeDisplay(true)}>横屏游玩</button>
+        : <span>请将手机横过来游玩</span>}
+      <button type="button" onClick={()=>setDismissed(true)}>继续竖屏</button>
+    </aside>}
+    {hint && <div className="town-display-hint" role="status">
+      <span>{hint}</span><button type="button" aria-label="关闭全屏提示" onClick={()=>setHint("")}>×</button>
+    </div>}
+  </>;
 }
 
 export function WalkStick({onMove}:{onMove:(right:number, forward:number)=>void}) {
