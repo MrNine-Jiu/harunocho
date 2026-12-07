@@ -43,6 +43,9 @@ test("微信内即使暴露全屏接口也只提示手动旋转及外部浏览�
   await page.goto("./");
   await expect(page.getByText("请将手机横过来游玩")).toBeVisible();
   await expect(page.getByRole("button",{name:"横屏游玩"})).toHaveCount(0);
+  await page.getByRole("button",{name:"全屏说明"}).tap();
+  await expect(page.getByText(/点微信右上角/)).toBeVisible();
+  await page.getByRole("button",{name:"关闭全屏提示"}).tap();
   await page.getByRole("button",{name:"继续竖屏"}).tap();
   await page.setViewportSize({width:844,height:390});
   await page.getByRole("button",{name:"全屏说明"}).tap();

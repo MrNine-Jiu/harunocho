@@ -47,7 +47,7 @@ export function MobileDisplayControls({showPrompt, panelOpen}:{showPrompt:boolea
 
   if (panelOpen) return null;
   return <>
-    <button type="button" className={"town-settings-trigger town-fullscreen"+(fullscreen?" active":"")}
+    <button type="button" className={"town-settings-trigger town-fullscreen"+(fullscreen || !canFullscreen?" visible-portrait":"")}
       onClick={()=>void changeDisplay(false)}>
       {fullscreen ? "退出全屏" : canFullscreen ? "全屏" : "全屏说明"}
     </button>
