@@ -72,25 +72,60 @@ test("从五座建筑的屋顶进入室内行走并返回原始全景",async({pa
   expect(errors).toEqual([]);
 });
 
-test("竖屏触屏可选房屋、按住方向键移动及双指调焦",async({page,context})=>{
+test("手机从竖屏转入横屏，摇杆与另一指环顾可同时操作，松手停步",async({page,context})=>{
   await page.setViewportSize({width:390,height:844});
   const cdp=await context.newCDPSession(page);
   await cdp.send("Emulation.setTouchEmulationEnabled",{enabled:true,maxTouchPoints:3});
   const touch=(type,points)=>cdp.send("Input.dispatchTouchEvent",{type,touchPoints:points.map(([x,y],id)=>({x,y,id}))});
   const center=async locator=>{const r=await locator.boundingBox();return [r.x+r.width/2,r.y+r.height/2];};
   await open(page,"?season=autumn");
+  const rotation=page.getByRole("complementary",{name:"屏幕方向"});
+  await expect(rotation).toBeVisible();
+  await page.setViewportSize({width:844,height:390});
+  await expect(rotation).toBeHidden();
   await touch("touchStart",[await center(settings(page))]);await touch("touchEnd",[]);
   await page.getByRole("combobox",{name:"建筑内部"}).selectOption("house-1");
   await expect(scene(page)).toHaveAttribute("data-pointer","touch");
   const pose=async()=>(await scene(page).getAttribute("data-pose")).split(",").map(Number);
-  const before=await pose(),forward=page.getByRole("button",{name:"向前走"});
-  await touch("touchStart",[await center(forward)]);
+  const before=await pose(),stick=page.getByRole("group",{name:"移动摇杆"});
+  const [x,y]=await center(stick);
+  expect(x).toBeLessThan(844/3);
+  await touch("touchStart",[[x,y]]);
+  await touch("touchMove",[[x+13,y-22]]);
   await expect.poll(async()=>(await pose()).slice(0,3)).not.toEqual(before.slice(0,3));
+  await touch("touchStart",[[x+13,y-22],[580,205]]);
+  await touch("touchMove",[[x+13,y-22],[650,210]]);
+  await expect.poll(async()=>(await pose()).slice(3,6)).not.toEqual(before.slice(3,6));
+  await touch("touchCancel",[]);
+  await expect(stick).not.toHaveAttribute("style",/--stick-[xy]:/);
+  await touch("touchStart",[[x,y]]);
+  await touch("touchMove",[[x-17,y+17]]);
   await touch("touchEnd",[]);
-  await touch("touchStart",[[100,280],[210,280]]);await touch("touchMove",[[65,280],[245,280]]);await touch("touchEnd",[]);
+  await expect(stick).not.toHaveAttribute("style",/--stick-[xy]:/);
+  await touch("touchStart",[[480,240],[610,240]]);await touch("touchMove",[[455,240],[635,240]]);await touch("touchEnd",[]);
   await expect.poll(async()=>(await pose())[6]).toBeLessThan(before[6]);
   await page.getByRole("button",{name:"返回全景"}).click();
-  await expect(page.getByRole("group",{name:"行走方向"})).toHaveCount(0);
+  await expect(stick).toHaveCount(0);
+});
+
+test("触屏首次轻点预览，拖动取消，再点同一扇门才开合",async({page,context})=>{
+  await page.setViewportSize({width:844,height:390});
+  const cdp=await context.newCDPSession(page);
+  await cdp.send("Emulation.setTouchEmulationEnabled",{enabled:true,maxTouchPoints:3});
+  const touch=(type,points)=>cdp.send("Input.dispatchTouchEvent",{type,touchPoints:points.map(([x,y],id)=>({x,y,id}))});
+  const point=[[422,195]],town=scene(page);
+  const tap=async()=>{await touch("touchStart",point);await touch("touchEnd",[]);};
+  await open(page,"?view=shop-door&time=day&weather=clear");
+  await expect.poll(async()=>Number((await town.getAttribute("data-camera")).split(",")[1])).toBeGreaterThan(3.98);
+  await tap();
+  await expect(town).toHaveAttribute("data-hovered","shop-door");
+  await expect(page.getByText(/再点一次操作/)).toBeVisible();
+  await expect(town).not.toHaveAttribute("data-interacted","shop-door");
+  await touch("touchStart",point);await touch("touchMove",[[448,195]]);await touch("touchMove",point);await touch("touchEnd",[]);
+  await expect(town).not.toHaveAttribute("data-hovered","shop-door");
+  await expect(town).not.toHaveAttribute("data-interacted","shop-door");
+  await tap();await expect(town).toHaveAttribute("data-hovered","shop-door");
+  await tap();await expect(town).toHaveAttribute("data-motion","open");
 });
 
 test("自动换季分别触发降雪积雪、秋风扬叶及暴雨溢流，手动晴天雨雪消退",async({page})=>{

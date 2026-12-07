@@ -31,9 +31,44 @@
 @supports not (backdrop-filter:blur(1px)) { .town-settings-trigger,.town-interior,.town-settings { background:rgb(36 44 48 / .91); } }
 
 .town-aim { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:4px; height:4px; border-radius:50%; background:#fff9e9cc; box-shadow:0 0 2px 1px #312c26b3; pointer-events:none; }
-.town-walk-pad { position:absolute; z-index:2; right:max(12px,env(safe-area-inset-right)); bottom:max(12px,env(safe-area-inset-bottom)); display:grid; grid-template-columns:repeat(3,40px); gap:3px; touch-action:none; user-select:none; }
-.town-walk-pad button { border:1px solid #ffffff60; border-radius:12px; height:42px; background:#263031a8; color:white; backdrop-filter:blur(10px); font-size:19px; touch-action:none; }
-.town-walk-pad button:first-child { grid-column:2; }
-.town-walk-pad button:nth-child(2) { grid-column:1; }
-.town-walk-pad button:active { background:#49554be6; }
-@media(max-width:620px){.town-page:has(.town-walk-pad) .town-interior { max-width:calc(100% - 165px); left:10px; padding:10px; }.town-page:has(.town-walk-pad) .town-room-head { flex-wrap:wrap; gap:6px; }}
+.town-joystick {
+  position:absolute; z-index:2; left:max(22px,calc(env(safe-area-inset-left) + 12px));
+  bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px)); width:clamp(98px,24vmin,124px);
+  aspect-ratio:1; display:grid; place-items:center; border-radius:50%; touch-action:none; user-select:none;
+  background:radial-gradient(circle, #b1c7be20 0 45%, transparent 46%),#1f302e73;
+  border:1px solid #fff8; box-shadow:inset 0 0 0 5px #ffffff12,0 3px 14px #141b1e38;
+  -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px);
+}
+.town-joystick span {
+  width:42%; aspect-ratio:1; border-radius:50%; background:linear-gradient(145deg,#fffbeecc,#c0cfc8ad);
+  border:1px solid #fff9; box-shadow:0 2px 6px #18232766; pointer-events:none;
+  transform:translate(var(--stick-x,0px),var(--stick-y,0px));
+}
+.town-interior.touch {
+  top:max(10px,env(safe-area-inset-top)); left:max(10px,calc(env(safe-area-inset-left) + 5px));
+  bottom:auto; padding:8px 12px; max-width:calc(100% - 150px - env(safe-area-inset-left) - env(safe-area-inset-right));
+}
+.town-interior.touch .town-room-head { flex-wrap:wrap; gap:4px 12px; }
+.town-interior.touch h2 { font-size:16px; }
+.town-interior.touch p,.town-interior.touch small { margin-top:2px; }
+.town-orientation,.town-touch-guide { display:none; }
+.town-touch-guide,.town-orientation {
+  position:absolute; left:50%; transform:translateX(-50%); z-index:2; color:#fff;
+  background:#24312ed9; border:1px solid #ffffff4d; border-radius:16px;
+  font:13px/1.5 "Yu Gothic","Microsoft YaHei",sans-serif; white-space:nowrap;
+}
+.town-touch-guide { padding:5px 12px; bottom:max(10px,env(safe-area-inset-bottom)); pointer-events:none; }
+.town-touch-guide.selected { display:block; }
+@media (pointer:coarse) {
+  .town-controls { top:max(10px,env(safe-area-inset-top)); right:max(10px,calc(env(safe-area-inset-right) + 5px)); z-index:3; }
+  .town-settings { max-height:calc(100dvh - 70px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .town-settings-trigger,.town-room-head button { min-height:40px; }
+  .town-touch-guide { display:block; }
+}
+@media (pointer:coarse) and (orientation:portrait) {
+  .town-orientation { display:flex; align-items:center; gap:6px; padding:3px 8px; top:calc(62px + env(safe-area-inset-top)); }
+  .town-orientation span { padding-inline:6px; }
+  .town-orientation button { font:inherit; color:inherit; background:transparent; border:0; min-height:42px; padding:4px 8px; }
+  .town-orientation button:last-child { color:#d5dfdb; text-decoration:underline; text-underline-offset:3px; }
+  .town-page:has(.town-joystick) .town-touch-guide { left:auto; right:8px; transform:none; max-width:calc(100% - 140px); white-space:normal; }
+}

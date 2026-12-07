@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { LandscapePrompt, WalkStick } from "./MobileControls";
 import type {RoomPointer} from "./town/interiors";
 import type { mountTown } from "./town/runtime";
 import { allowedWeather, buildings, clockLabel, initialSettings, seasonNames, seasonWeather, seasons, weatherNames, type Interior, type Season, type Settings, type Weather } from "./town/settings";
@@ -15,6 +16,8 @@ export default function TownPage({ search }: { search: string }) {
   const [view,setView]=useState<Interior|null>(null);
   const [sky,setSky]=useState<{season:Season;weather:Weather;hour:number}>({season:"spring",weather:"clear",hour:10.6});
   const [pointer,setPointer]=useState<RoomPointer>("free");
+  const [preview,setPreview]=useState<string|null>(null);
+  const walk=useCallback((right:number,forward:number)=>town.current?.touchMove(right,forward),[]);
   const selected=buildings.find(b=>b.id===view?.building);
 
   function change(patch:Partial<Settings>) {
@@ -28,12 +31,12 @@ export default function TownPage({ search }: { search: string }) {
     const previous = document.title;
     document.title = "春野町 · 四时街景";
     let cancelled = false;
-    setReady(false);setError(false);setView(null);setPanel(false);
+    setReady(false);setError(false);setView(null);setPanel(false);setPreview(null);
     chosen.current=initialSettings(new URLSearchParams(search));setSettings(chosen.current);
     void import("./town/runtime").then(({ mountTown }) => {
       if (cancelled || !stage.current) return;
       town.current = mountTown(stage.current, new URLSearchParams(search), () => setError(true),{
-        ready:setReady,interior:setView,pointer:setPointer,environment:(season,weather,hour,choice)=>{
+        ready:setReady,interior:setView,pointer:setPointer,preview:setPreview,environment:(season,weather,hour,choice)=>{
           setSky({season,weather,hour});
           if(chosen.current.weather!==choice){
             chosen.current={...chosen.current,weather:choice};setSettings(chosen.current);
@@ -58,6 +61,11 @@ export default function TownPage({ search }: { search: string }) {
     else if(view){event.stopPropagation();returnToTown();}
   }}>
     <div ref={stage} className="town-stage" />
+    <LandscapePrompt show={!error && !view && !panel}/>
+    {!error && !panel && ready && (preview || !view) &&
+      <small className={preview?"town-touch-guide selected":"town-touch-guide"} role="status">
+        {preview ? preview+" · 再点一次操作" : "轻点物件预览 · 再点一次操作"}
+      </small>}
     {!error && <aside className="town-controls">
       <button ref={trigger} type="button" className="town-settings-trigger" aria-controls="town-settings" aria-expanded={panel}
         onClick={()=>{town.current?.releasePointer();setPanel(!panel);}}><span aria-hidden="true" className="town-seal">{seasonNames[sky.season]}</span>场景设置</button>
@@ -81,20 +89,14 @@ export default function TownPage({ search }: { search: string }) {
           {buildings.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}</select></label>
       </section>}
     </aside>}
-    {!error && selected && view && <section className="town-interior" aria-label="建筑室内">
+    {!error && selected && view && <section className={"town-interior"+(pointer==="touch"?" touch":"")} aria-label="建筑室内">
       <div className="town-room-head"><h2>{selected.name}</h2><button type="button" onClick={returnToTown}>返回全景</button></div>
       <p>{selected.rooms ? (view.floor===1?"一楼 · ":"二楼 · ")+selected.rooms[view.floor-1]
         : selected.id==="store"?"一楼 · 卖场与收银区":"一层 · 拜殿与供台"}</p>
-      <small>{pointer==="touch"?"方向键移动 · 滑动环顾":pointer==="free"?"点击场景继续探索":pointer==="drag"?"WASD 行走 · 拖动环顾 · Alt 释放鼠标":"WASD 行走 · 移动鼠标环顾 · Alt 释放鼠标"}</small>
+      <small>{pointer==="touch"?"左手摇杆行走 · 右手滑动环顾":pointer==="free"?"点击场景继续探索":pointer==="drag"?"WASD 行走 · 拖动环顾 · Alt 释放鼠标":"WASD 行走 · 移动鼠标环顾 · Alt 释放鼠标"}</small>
     </section>}
     {view && !error && pointer==="locked" && <span className="town-aim" aria-hidden="true" />}
-    {view && !error && !panel && pointer==="touch" && <div className="town-walk-pad" role="group" aria-label="行走方向">
-      {([["KeyW","向前走","↑"],["KeyA","向左走","←"],["KeyS","向后走","↓"],["KeyD","向右走","→"]] as const).map(([key,label,icon])=>
-        <button type="button" key={key} aria-label={label} onPointerDown={e=>{
-          e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);town.current?.touchMove(key,true);
-        }} onLostPointerCapture={()=>town.current?.touchMove(key,false)}
-        onPointerUp={()=>town.current?.touchMove(key,false)} onPointerCancel={()=>town.current?.touchMove(key,false)}>{icon}</button>)}
-    </div>}
+    {view && !error && !panel && pointer==="touch" && <WalkStick key={view.building} onMove={walk}/>}
     {error && <p role="status" className="town-error">当前浏览器无法渲染三维场景。</p>}
   </main>;
 }

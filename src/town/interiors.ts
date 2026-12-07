@@ -4,19 +4,18 @@ import {eyeHeight,moveInside,walkFloor,type WalkSpace} from "./room-walk";
 export type Building = { id:string; center:T.Vector3; width:number; floors:number; roof:T.Object3D;
   shell:T.Object3D[]; parts:T.Object3D[]; walk:WalkSpace };
 export type RoomPointer="free"|"requesting"|"locked"|"drag"|"touch";
-export type WalkKey="KeyW"|"KeyA"|"KeyS"|"KeyD";
 const walkKeys=new Set<string>(["KeyW","KeyA","KeyS","KeyD"]);
 
 export function roomView(canvas:HTMLCanvasElement,signal:AbortSignal,onPointer:(mode:RoomPointer)=>void) {
   const camera=new T.PerspectiveCamera(67,1,.045,145);
-  const contacts=new Map<number,T.Vector2>(),keys=new Set<string>(),pad=new Set<WalkKey>();
+  const contacts=new Map<number,T.Vector2>(),keys=new Set<string>(),stick=new T.Vector2();
   let building:Building|null=null,mode:RoomPointer="free",yaw=0,pitch=0,request=0;
   let retryOnClick=false;
   const pendingLook=new T.Vector2();
   let firstLockedSample=true;
   let touch=matchMedia("(pointer: coarse)").matches;
   function state(next:RoomPointer){if(mode!==next){mode=next;onPointer(next);}}
-  function stop(){keys.clear();pad.clear();contacts.clear();pendingLook.set(0,0);firstLockedSample=true;}
+  function stop(){keys.clear();stick.set(0,0);contacts.clear();pendingLook.set(0,0);firstLockedSample=true;}
   function release(){
     ++request;stop();state(touch?"touch":"free");
     if(document.pointerLockElement===canvas)document.exitPointerLock();
@@ -42,7 +41,7 @@ export function roomView(canvas:HTMLCanvasElement,signal:AbortSignal,onPointer:(
   document.addEventListener("pointerdown",e=>{
     touch=e.pointerType==="touch";
     if(touch && building && mode!=="touch")release();
-    if(!touch && building && mode==="touch")state("free");
+    if(!touch && building && mode==="touch"){stop();state("free");}
   },{signal,capture:true});
   function orient(){camera.rotation.set(pitch,yaw,0,"YXZ");camera.updateMatrixWorld();}
   function lens(fov:number){camera.fov=T.MathUtils.clamp(fov,40,78);camera.updateProjectionMatrix();}
@@ -89,7 +88,7 @@ export function roomView(canvas:HTMLCanvasElement,signal:AbortSignal,onPointer:(
   window.addEventListener("blur",release,{signal});
   canvas.addEventListener("blur",()=>keys.clear(),{signal});
   document.addEventListener("visibilitychange",()=>{if(document.hidden)release();},{signal});
-  return {camera,release,capture,get moving(){return keys.size>0||pad.size>0;},get mode(){return mode;},
+  return {camera,release,capture,get moving(){return keys.size>0||stick.lengthSq()>0;},get mode(){return mode;},
     enter(next:Building) {
       stop();building=next;lens(67);
       const c=next.center;
@@ -112,7 +111,9 @@ export function roomView(canvas:HTMLCanvasElement,signal:AbortSignal,onPointer:(
       if(touch)state("touch");else capture(true);
     },
     leave(){building=null;release();},
-    pad(key:WalkKey,down:boolean){if(building && down)pad.add(key);else pad.delete(key);},
+    steer(right:number,forward:number){
+      if(building && mode==="touch")stick.set(right,forward).clampLength(0,1);
+    },
     step(dt:number){
       if(!building)return 1;
       if(pendingLook.lengthSq()){
@@ -120,10 +121,10 @@ export function roomView(canvas:HTMLCanvasElement,signal:AbortSignal,onPointer:(
         pendingLook.clampLength(0,Math.min(165,Math.max(42,dt*4300)));
         turn(pendingLook.x*.0023,pendingLook.y*.0023);pendingLook.set(0,0);
       }
-      const pressed=(k:WalkKey)=>Number(keys.has(k)||pad.has(k));
-      const forward=pressed("KeyW")-pressed("KeyS"),right=pressed("KeyD")-pressed("KeyA");
+      const forward=Number(keys.has("KeyW"))-Number(keys.has("KeyS"))+stick.y;
+      const right=Number(keys.has("KeyD"))-Number(keys.has("KeyA"))+stick.x;
       if(forward||right){
-        const distance=3.35*Math.min(dt,.23)/Math.hypot(forward,right);
+        const distance=3.35*Math.min(dt,.23)/Math.max(1,Math.hypot(forward,right));
         moveInside(building.walk,camera.position,(right*Math.cos(yaw)-forward*Math.sin(yaw))*distance,
           (-right*Math.sin(yaw)-forward*Math.cos(yaw))*distance);
       }

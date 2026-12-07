@@ -6,7 +6,7 @@ import { makeArchitecture } from "./architecture";
 import { roofHeights, winterSurfaces } from "./snow";
 import { atmosphere } from "./weather";
 import { miniatureFinish } from "./finish";
-import { initialSettings,type Settings,type Season,type Weather,type Interior } from "./settings";
+import { buildings,initialSettings,type Settings,type Season,type Weather,type Interior } from "./settings";
 import { roomView,type Building,type RoomPointer } from "./interiors";
 import { scenePicker,hoverFeedback,type Target } from "./picking";
 
@@ -25,7 +25,7 @@ function groundShadow(scene: T.Scene) {
 }
 
 export function mountTown(stage: HTMLElement, query: URLSearchParams, onLost: () => void,
-  notify:{pointer:(mode:RoomPointer)=>void;interior:(view:Interior|null)=>void;environment:(season:Season,weather:Weather,hour:number,choice:Settings["weather"])=>void;ready:(ready:boolean)=>void},
+  notify:{pointer:(mode:RoomPointer)=>void;interior:(view:Interior|null)=>void;preview?:(label:string|null)=>void;environment:(season:Season,weather:Weather,hour:number,choice:Settings["weather"])=>void;ready:(ready:boolean)=>void},
   filmCamera?: T.PerspectiveCamera) {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const renderer = new T.WebGLRenderer({ antialias: false, powerPreference:"high-performance" });
@@ -82,7 +82,16 @@ export function mountTown(stage: HTMLElement, query: URLSearchParams, onLost: ()
     }
     return pick(x,y,inspecting?room.camera:camera,inspecting);
   }
-  function clearHover(){mouse=null;hover.aim();canvas.style.cursor="";delete stage.dataset.hovered;}
+  let preview:Target|undefined;
+  function clearHover(){
+    if(preview){preview=undefined;notify.preview?.(null);}
+    mouse=null;hover.aim();canvas.style.cursor="";delete stage.dataset.hovered;
+  }
+  function previewTouch(target:Target){
+    mouse=null;preview=target;hover.aim(target);stage.dataset.hovered=target.id;
+    const label="label" in target?target.label:buildings.find(b=>b.id===target.id)?.name;
+    notify.preview?.(label??"建筑");
+  }
   const shade=groundShadow(scene);
   const stages = [...site.layers.map(s=>({...s,delay:s.delay*2.5,duration:1.65})),
     {node:arch.layers.base,delay:.75,lift:1.6,duration:1.55},
@@ -173,9 +182,11 @@ export function mountTown(stage: HTMLElement, query: URLSearchParams, onLost: ()
   let multiTouch=false;
   // OrbitControls emits another "start" when the first finger of a pinch
   // lifts. Only a real new gesture should interrupt the return animation.
-  const interruptFocus=()=>{focus=null;returnRequested=false;clearHover();};
-  canvas.addEventListener("pointerdown",interruptFocus,{...options,capture:true});
-  canvas.addEventListener("wheel",interruptFocus,{...options,capture:true,passive:true});
+  canvas.addEventListener("pointerdown",e=>{
+    focus=null;returnRequested=false;
+    if(e.pointerType!=="touch" || !preview || !e.isPrimary) clearHover();
+  },{...options,capture:true});
+  canvas.addEventListener("wheel",()=>{focus=null;returnRequested=false;clearHover();},{...options,capture:true,passive:true});
   controls.addEventListener("change",()=>{
     hoverDirty=true;
     if(!steering && !focus && observedZoom>1 && camera.zoom===1) returnRequested=true;
@@ -191,15 +202,18 @@ export function mountTown(stage: HTMLElement, query: URLSearchParams, onLost: ()
     if(e.pointerType==="touch") fingers.set(e.pointerId,new T.Vector2(e.clientX,e.clientY));
   },options);
   canvas.addEventListener("pointermove",e=>{
-    if(e.pointerType!=="touch" && !e.buttons){mouse={x:e.clientX,y:e.clientY};hoverDirty=true;}
+    if(e.pointerType!=="touch" && !e.buttons){if(preview)clearHover();mouse={x:e.clientX,y:e.clientY};hoverDirty=true;}
     const finger=fingers.get(e.pointerId);
     if(!finger) return;
+    if(press?.id===e.pointerId && Math.hypot(e.clientX-press.x,e.clientY-press.y)>9){
+      press=null;clearHover();
+    }
     const other=[...fingers.values()].find(p=>p!==finger);
     const previousSpan=other?finger.distanceTo(other):0;
     finger.set(e.clientX,e.clientY);
     if(!inspecting && other && fingers.size===2 && finger.distanceTo(other)<previousSpan && camera.zoom===1) returnRequested=true;
   },options);
-  canvas.addEventListener("pointerleave",clearHover,options);
+  canvas.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")clearHover();},options);
   for(const type of ["pointerup","pointercancel"] as const) canvas.addEventListener(type,e=>fingers.delete(e.pointerId),options);
   canvas.addEventListener("pointerdown",e=>{
     if(!e.isPrimary) {multiTouch=true;press=null;return;}
@@ -209,12 +223,16 @@ export function mountTown(stage: HTMLElement, query: URLSearchParams, onLost: ()
     }
     press=e.button===0?{x:e.clientX,y:e.clientY,id:e.pointerId}:null;
   },options);
-  canvas.addEventListener("pointercancel",()=>{press=null;},options);
+  canvas.addEventListener("pointercancel",()=>{press=null;clearHover();},options);
   canvas.addEventListener("pointerup",e=>{
     const start=press;press=null;
-    if(multiTouch || !start || e.pointerId!==start.id || Math.hypot(e.clientX-start.x,e.clientY-start.y)>5 || assembly<end) return;
+    const touch=e.pointerType==="touch";
+    if(multiTouch || !start || e.pointerId!==start.id || assembly<end) return;
+    if(Math.hypot(e.clientX-start.x,e.clientY-start.y)>(touch?9:5)){clearHover();return;}
     const spot=targetAt(e.clientX,e.clientY);
-    if(spot) activate(spot);
+    if(!spot){clearHover();return;}
+    if(touch && spot!==preview)previewTouch(spot);
+    else activate(spot);
   },options);
   let selected=0;
   window.addEventListener("keydown",e=>{
@@ -235,6 +253,8 @@ export function mountTown(stage: HTMLElement, query: URLSearchParams, onLost: ()
     e.preventDefault();
   },options);
   const size=()=>{
+    if(preview)clearHover();
+    press=null;
     const w=Math.max(1,stage.clientWidth), h=Math.max(1,stage.clientHeight);
     const aspect=w/h, half=Math.max(27.4,38.35/aspect);
     camera.left=-half*aspect; camera.right=half*aspect; camera.top=half; camera.bottom=-half;
@@ -332,6 +352,7 @@ export function mountTown(stage: HTMLElement, query: URLSearchParams, onLost: ()
   }
   document.addEventListener("visibilitychange",()=>{
     cancelAnimationFrame(frame); previous=0;
+    if(document.hidden){press=null;fingers.clear();clearHover();}
     if(!filmCamera && !document.hidden && running) frame=requestAnimationFrame(draw);
   },options);
   canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();running=false;room.leave();cancelAnimationFrame(frame);onLost();},options);
@@ -343,7 +364,11 @@ export function mountTown(stage: HTMLElement, query: URLSearchParams, onLost: ()
     use(id:string){const spot=spots.find(target=>target.id===id);if(!spot)throw Error("Unknown film target: "+id);spot.use();},
     finishAssembly(){assembly=end;assemble();}
   } : undefined;
-  return {film,inspect,home,releasePointer:room.release,touchMove:room.pad,configure(next:Settings){
+  window.addEventListener("blur",()=>{press=null;fingers.clear();clearHover();},options);
+  return {film,inspect,home,releasePointer(){clearHover();room.release();},touchMove(right:number,forward:number){
+    if(preview && (right || forward))clearHover();
+    room.steer(right,forward);
+  },configure(next:Settings){
     if(next.season!==settings.season)climate.setSeason(next.season,elapsed);
     if(next.weather!==settings.weather)climate.setWeather(next.weather,elapsed);
     if(next.hour!==settings.hour)climate.setTime(next.hour);
