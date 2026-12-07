@@ -1,15 +1,26 @@
-<p align="center"><img src="docs/media/harunocho-cover.jpg" width="100%" alt="春野町四时街景。樱花、木造社殿、现代住宅和便利店围着一条小街。"></p>
+<p align="center"><a href="https://mrnine-jiu.github.io/harunocho/"><img src="docs/media/harunocho-cover.jpg" width="100%" alt="进入春野町在线游玩。樱花、神社、住宅和便利店围着一条小街。"></a></p>
 <h1 align="center">春野町 · 四时街景</h1>
 <p align="center"><strong>一座可以从屋顶看到茶杯、从春晨逛到雪夜的日式微缩小镇</strong><br><em>Harunochō · Four Seasons</em></p>
-<p align="center"><strong><a href="https://mrnine-jiu.github.io/harunocho/">浏览器试玩</a></strong> · <a href="https://mrnine-jiu.github.io/harunocho/?time=night&amp;weather=rain&amp;view=shop-door">直达雨夜便利店</a></p>
+<p align="center"><strong><a href="https://mrnine-jiu.github.io/harunocho/">进入春野町 · 在线游玩</a></strong> · <a href="https://mrnine-jiu.github.io/harunocho/?time=night&amp;weather=rain&amp;view=shop-door">从雨夜便利店门口出发</a><br>电脑键鼠 · 手机横屏全屏 · 打开链接即可游玩</p>
 <p align="center">
   <img src="docs/media/engine.svg" alt="Three.js r187"> <img src="docs/media/language.svg" alt="TypeScript 5.9"> <img src="docs/media/graphics.svg" alt="WebGL 2"> <img src="docs/media/scene.svg" alt="5 座建筑、8 处室内楼层空间"> <img src="docs/media/test.svg" alt="Playwright 测试">
 </p>
-<p align="center"><a href="#film">一条街的四季</a> · <a href="#atlas">逛小镇</a> · <a href="#weather">四季气象志</a> · <a href="#interact">交互图鉴</a> · <a href="#run">快速开始</a> · <a href="#architecture">系统架构</a> · <a href="#develop">开发与验收</a></p>
+<p align="center"><a href="#play">游玩指南</a> · <a href="#film">一条街的四季</a> · <a href="#atlas">逛小镇</a> · <a href="#weather">四季气象志</a> · <a href="#interact">交互图鉴</a> · <a href="#run">本地运行</a> · <a href="#architecture">系统架构</a> · <a href="#develop">开发与验收</a></p>
 
 ---
 
 春野町是一座 64 × 64 米的日式微缩街区。一条街把五栋建筑串在一起。便利店守着街角，三户人家沿路排开；过了斑马线，石板小径绕过樱花和长椅，一直通到神社的鸟居。你可以把整座小镇托在眼前旋转，也可以走进某户人家，顺着楼梯找到楼上的琴房。
+
+<a id="play"></a>
+
+## 第一次进镇
+
+用支持 WebGL 2 的浏览器点开上方封面，等街景组装完成，就可以出发。第一次来，可以先去便利店看看货架，再回到街上，挑一户住宅上楼。
+
+- **电脑**　拖动鼠标环绕小镇，滚轮拉近。指向屋顶，等白色轮廓亮起，单击就能进屋。用 `WASD` 行走，移动鼠标环顾，按 `Alt` 释放鼠标，按 `Home` 回到全景。
+- **手机**　把手机横过来，在支持网页全屏的浏览器里点右上角「全屏」。单指拖动环绕，双指张合看远近。轻点屋顶一次查看白边，再点一次进屋。室内左手推摇杆、右手滑动环顾，视野固定，想看细节就走近。离开时点「返回全景」。
+
+从微信打开也可以手动横屏游玩。想收起微信工具栏时，点右上角「···」选择「在浏览器打开」，再点游戏里的「全屏」。
 
 <a id="film"></a>
 
@@ -232,8 +243,9 @@ https://github.com/user-attachments/assets/9576fc9d-8ea5-4da6-9c1f-28d7670fdc09
 | 上下楼与离开 | 走到楼梯入口，顺着踏步前进。镜头高度随位置连续变化。按“返回全景”或 `Home` 离开。 | 同样沿楼梯行走，点击“返回全景”离开。 |
 
 <a id="run"></a>
+<a id="快速开始"></a>
 
-## 快速开始
+## 本地运行
 
 准备 Node.js 20 或更新版本、npm 和支持 WebGL 2 的浏览器。全镇在浏览器本地运行，克隆后无需配置账号、API Key 或数据库。
 
