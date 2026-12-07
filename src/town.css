@@ -34,9 +34,13 @@
 @supports not (backdrop-filter:blur(1px)) { .town-settings-trigger,.town-interior,.town-settings { background:rgb(36 44 48 / .91); } }
 
 .town-aim { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:4px; height:4px; border-radius:50%; background:#fff9e9cc; box-shadow:0 0 2px 1px #312c26b3; pointer-events:none; }
+.town-page {
+  --stick-left:max(calc(env(safe-area-inset-left) + 16px),clamp(36px,7vw,82px));
+  --stick-size:clamp(124px,34vmin,154px);
+}
 .town-joystick {
-  position:absolute; z-index:2; left:max(22px,calc(env(safe-area-inset-left) + 12px));
-  bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px)); width:clamp(98px,24vmin,124px);
+  position:absolute; z-index:2; left:var(--stick-left); width:var(--stick-size);
+  bottom:max(calc(env(safe-area-inset-bottom) + 10px),clamp(22px,7vmin,38px));
   aspect-ratio:1; display:grid; place-items:center; border-radius:50%; touch-action:none; user-select:none;
   background:radial-gradient(circle, #b1c7be20 0 45%, transparent 46%),#1f302e73;
   border:1px solid #fff8; box-shadow:inset 0 0 0 5px #ffffff12,0 3px 14px #141b1e38;
@@ -83,5 +87,5 @@
   .town-orientation span { padding-inline:6px; }
   .town-orientation button { font:inherit; color:inherit; background:transparent; border:0; min-height:42px; padding:4px 8px; }
   .town-orientation button:last-child { color:#d5dfdb; text-decoration:underline; text-underline-offset:3px; }
-  .town-page:has(.town-joystick) .town-touch-guide { left:auto; right:8px; transform:none; max-width:calc(100% - 140px); white-space:normal; }
+  .town-page:has(.town-joystick) .town-touch-guide { left:auto; right:8px; transform:none; max-width:calc(100% - var(--stick-left) - var(--stick-size) - 20px); white-space:normal; }
 }

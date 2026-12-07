@@ -6,7 +6,7 @@ test.describe.configure({timeout:120000});
 const scene=page=>page.locator(".town-stage");
 const settings=page=>page.getByRole("button",{name:/场景设置/});
 async function open(page,query="") {
-  await page.goto("/"+query);
+  await page.goto("./"+query);
   await expect(scene(page)).toHaveAttribute("data-assembled","true",{timeout:35000});
 }
 
@@ -72,7 +72,7 @@ test("从五座建筑的屋顶进入室内行走并返回原始全景",async({pa
   expect(errors).toEqual([]);
 });
 
-test("手机从竖屏转入横屏，摇杆与另一指环顾可同时操作，松手停步",async({page,context})=>{
+test("手机从竖屏转入横屏，拇指摇杆与环顾可同时操作，室内视野固定",async({page,context})=>{
   await page.setViewportSize({width:390,height:844});
   const cdp=await context.newCDPSession(page);
   await cdp.send("Emulation.setTouchEmulationEnabled",{enabled:true,maxTouchPoints:3});
@@ -89,21 +89,37 @@ test("手机从竖屏转入横屏，摇杆与另一指环顾可同时操作，�
   const pose=async()=>(await scene(page).getAttribute("data-pose")).split(",").map(Number);
   const before=await pose(),stick=page.getByRole("group",{name:"移动摇杆"});
   const [x,y]=await center(stick);
+  const bounds=await stick.boundingBox();
+  expect(bounds.width).toBeGreaterThanOrEqual(128);
+  expect(bounds.x).toBeGreaterThanOrEqual(50);
+  expect(390-bounds.y-bounds.height).toBeGreaterThanOrEqual(22);
   expect(x).toBeLessThan(844/3);
+  expect(before[6]).toBe(62);
   await touch("touchStart",[[x,y]]);
   await touch("touchMove",[[x+13,y-22]]);
   await expect.poll(async()=>(await pose()).slice(0,3)).not.toEqual(before.slice(0,3));
   await touch("touchStart",[[x+13,y-22],[580,205]]);
   await touch("touchMove",[[x+13,y-22],[650,210]]);
-  await expect.poll(async()=>(await pose()).slice(3,6)).not.toEqual(before.slice(3,6));
+  const yaw=p=>Math.atan2(-p[3],-p[5]);
+  await expect.poll(async()=>{
+    const delta=yaw(await pose())-yaw(before);
+    return Math.atan2(Math.sin(delta),Math.cos(delta))*180/Math.PI;
+  }).toBeCloseTo(-70*80/390,1);
   await touch("touchCancel",[]);
   await expect(stick).not.toHaveAttribute("style",/--stick-[xy]:/);
   await touch("touchStart",[[x,y]]);
   await touch("touchMove",[[x-17,y+17]]);
   await touch("touchEnd",[]);
   await expect(stick).not.toHaveAttribute("style",/--stick-[xy]:/);
-  await touch("touchStart",[[480,240],[610,240]]);await touch("touchMove",[[455,240],[635,240]]);await touch("touchEnd",[]);
-  await expect.poll(async()=>(await pose())[6]).toBeLessThan(before[6]);
+  const look=(await pose()).slice(3);
+  await touch("touchStart",[[480,240],[610,240]]);
+  for(const fingers of [[[435,240],[655,240]],[[520,240],[570,240]]]){
+    await touch("touchMove",fingers);
+    const sample=await scene(page).getAttribute("data-hours");
+    await expect(scene(page)).not.toHaveAttribute("data-hours",sample);
+    expect((await pose()).slice(3)).toEqual(look);
+  }
+  await touch("touchEnd",[]);
   await page.getByRole("button",{name:"返回全景"}).click();
   await expect(stick).toHaveCount(0);
 });

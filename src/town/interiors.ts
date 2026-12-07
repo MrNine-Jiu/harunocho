@@ -5,9 +5,11 @@ export type Building = { id:string; center:T.Vector3; width:number; floors:numbe
   shell:T.Object3D[]; parts:T.Object3D[]; walk:WalkSpace };
 export type RoomPointer="free"|"requesting"|"locked"|"drag"|"touch";
 const walkKeys=new Set<string>(["KeyW","KeyA","KeyS","KeyD"]);
+const defaultFov=67, touchFov=62;
+const touchTurnDegreesPerScreenHeight=80;
 
 export function roomView(canvas:HTMLCanvasElement,signal:AbortSignal,onPointer:(mode:RoomPointer)=>void) {
-  const camera=new T.PerspectiveCamera(67,1,.045,145);
+  const camera=new T.PerspectiveCamera(defaultFov,1,.045,145);
   const contacts=new Map<number,T.Vector2>(),keys=new Set<string>(),stick=new T.Vector2();
   let building:Building|null=null,mode:RoomPointer="free",yaw=0,pitch=0,request=0;
   let retryOnClick=false;
@@ -40,7 +42,7 @@ export function roomView(canvas:HTMLCanvasElement,signal:AbortSignal,onPointer:(
   document.addEventListener("pointerlockerror",()=>{if(mode==="requesting")state(retryOnClick?"free":"drag");},{signal});
   document.addEventListener("pointerdown",e=>{
     touch=e.pointerType==="touch";
-    if(touch && building && mode!=="touch")release();
+    if(touch && building && mode!=="touch"){release();lens(touchFov);}
     if(!touch && building && mode==="touch"){stop();state("free");}
   },{signal,capture:true});
   function orient(){camera.rotation.set(pitch,yaw,0,"YXZ");camera.updateMatrixWorld();}
@@ -64,16 +66,19 @@ export function roomView(canvas:HTMLCanvasElement,signal:AbortSignal,onPointer:(
   },{signal});
   canvas.addEventListener("pointermove",e=>{
     const p=contacts.get(e.pointerId);if(!p||!building)return;
-    const other=[...contacts.values()].find(q=>q!==p);
-    const dx=e.clientX-p.x,dy=e.clientY-p.y,span=other?p.distanceTo(other):0;
+    const dx=e.clientX-p.x,dy=e.clientY-p.y;
     p.set(e.clientX,e.clientY);
-    if(other){const next=p.distanceTo(other);if(next>3&&span>3)lens(camera.fov*span/next);}
-    else {const scale=T.MathUtils.degToRad(camera.fov)/Math.max(240,canvas.clientHeight);turn(dx*scale,dy*scale);}
+    if(contacts.size!==1)return;
+    const degrees=mode==="touch"?touchTurnDegreesPerScreenHeight:camera.fov;
+    const scale=T.MathUtils.degToRad(degrees)/Math.max(240,canvas.clientHeight);
+    turn(dx*scale,dy*scale);
   },{signal});
   for(const type of ["lostpointercapture","pointerup","pointercancel"] as const)
     canvas.addEventListener(type,e=>contacts.delete(e.pointerId),{signal});
   canvas.addEventListener("wheel",e=>{
-    if(building){e.preventDefault();lens(camera.fov+Math.sign(e.deltaY)*3);}
+    if(!building)return;
+    e.preventDefault();
+    if(mode!=="touch")lens(camera.fov+Math.sign(e.deltaY)*3);
   },{signal,passive:false});
   window.addEventListener("keydown",e=>{
     if(!building || document.activeElement!==canvas || e.ctrlKey || e.metaKey)return;
@@ -90,7 +95,7 @@ export function roomView(canvas:HTMLCanvasElement,signal:AbortSignal,onPointer:(
   document.addEventListener("visibilitychange",()=>{if(document.hidden)release();},{signal});
   return {camera,release,capture,get moving(){return keys.size>0||stick.lengthSq()>0;},get mode(){return mode;},
     enter(next:Building) {
-      stop();building=next;lens(67);
+      stop();building=next;lens(touch?touchFov:defaultFov);
       const c=next.center;
       let tx:number,tz:number,ty:number;
       if(next.id==="store"){
